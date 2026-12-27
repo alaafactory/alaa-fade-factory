@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alaa' Fade Factory | متجر العناية بالشعر والحلاقة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --panel: #141418;
+      --panel-2: #1c1c22;
+      --text: #f5f2eb;
+      --muted: #b5aea0;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --border: rgba(212, 175, 55, 0.24);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11, 11, 13, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex; flex-wrap: wrap; gap: 12px;
+      align-items: center; justify-content: space-between;
+    }
+    .brand {
+      font-family: 'Cinzel', 'Cairo', serif;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input, select, button {
+      font-family: inherit;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      padding: 9px 12px;
+      font-size: 0.92rem;
+    }
+    button.gold {
+      background: var(--gold);
+      color: #0b0b0d;
+      font-weight: 700;
+      border-color: var(--gold);
+      cursor: pointer;
+    }
+    button.ghost { cursor: pointer; }
+    .hero {
+      position: relative;
+      min-height: 360px;
+      display: flex; align-items: flex-end;
+      padding: 36px 22px;
+      background:
+        linear-gradient(180deg, rgba(11,11,13,0.35) 0%, rgba(11,11,13,0.94) 100%),
+        url("hero.jpg") center/cover no-repeat,
+        radial-gradient(circle at top, #2a210c, #0b0b0d);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-inner { max-width: 720px; }
+    .hero h1 { font-size: 2rem; color: var(--gold); margin-bottom: 8px; }
+    .hero p { color: var(--muted); margin-bottom: 16px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 28px 18px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .filters button.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .tag { font-size: 0.78rem; color: var(--gold); }
+    .card h3 { font-size: 1.05rem; margin-top: 2px; }
+    .card p { font-size: 0.88rem; color: var(--muted); }
+    .price-row { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
+    .price { font-weight: 800; color: var(--gold); }
+    .drawer {
+      position: fixed; inset-inline-end: 0; top: 0; bottom: 0;
+      width: min(390px, 100vw);
+      background: var(--panel-2);
+      border-inline-start: 1px solid var(--border);
+      padding: 20px;
+      z-index: 40;
+      display: none; flex-direction: column; gap: 12px;
+      overflow-y: auto;
+    }
+    .drawer.open { display: flex; }
+    .cart-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      background: var(--panel);
+      display: flex; justify-content: space-between; gap: 8px; align-items: center;
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 0.83rem; color: var(--muted); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Alaa' Fade Factory</div>
+    <div class="controls">
+      <input id="searchInput" type="search" placeholder="ابحث عن مينوكسيديل، زيت..." />
+      <button class="gold" id="openCartBtn">السلة (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>عناية احترافية بالشعر واللحية والحلاقة</h1>
+      <p>تركيبات مختارة بعناية، مينوكسيديل، زيوت تغذية، وأدوات حلاقة — اطلب مباشرة عبر واتساب.</p>
+      <a href="#products"><button class="gold">تصفح المنتجات</button></a>
+    </div>
+  </section>
+
+  <main class="container" id="products">
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <aside class="drawer" id="drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 style="color:var(--gold);font-size:1.15rem;">سلة الطلب</h2>
+      <button class="ghost" id="closeCartBtn">إغلاق</button>
+    </div>
+    <div id="cartItems" style="display:flex;flex-direction:column;gap:8px;"></div>
+    <div style="font-weight:800;color:var(--gold);">المجموع: <span id="cartTotal">0</span> د.م</div>
+    <div class="field"><label>الاسم الكامل</label><input id="custName" type="text" placeholder="اسمك" /></div>
+    <div class="field"><label>المدينة والعنوان</label><input id="custCity" type="text" placeholder="سطات / الدار البيضاء..." /></div>
+    <button class="gold" id="sendWhatsappBtn">إرسال الطلب عبر واتساب</button>
+  </aside>
+
+  <footer>
+    Alaa' Fade Factory — واتساب الطلبات: 0639733816
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "212639733816";
+    const PRODUCTS = [
+      { id: 1, name: "Minoxidil 5% محلول الشعر", cat: "نمو الشعر", price: 180, desc: "دعم كثافة الشعر واللحية بتركيبة يومية." },
+      { id: 2, name: "زيت اللحية الفاخر بالذهب", cat: "اللحية", price: 110, desc: "ترطيب وتنعيم وتقليل الحكة بعد الحلاقة." },
+      { id: 3, name: "سيروم إكليل الجبل والخروع", cat: "زيوت", price: 125, desc: "تغذية فروة الرأس وتقوية الجذور." },
+      { id: 4, name: "مجموعة أدوات تحديد وحلاقة", cat: "الحلاقة", price: 240, desc: "مناسبة للخطوط الدقيقة والـ Fade اليومي." },
+      { id: 5, name: "بلسم ما بعد الحلاقة المهدئ", cat: "الحلاقة", price: 95, desc: "يخفف الاحمرار ويمنح إحساساً منعشاً." },
+      { id: 6, name: "ديرما رولر 0.5mm", cat: "نمو الشعر", price: 85, desc: "تحفيز موضعي قبل استخدام السيروم." }
+    ];
+
+    const categories = ["الكل", ...new Set(PRODUCTS.map(p => p.cat))];
+    let activeCat = "الكل";
+    let cart = [];
+
+    const filtersEl = document.getElementById("filters");
+    const gridEl = document.getElementById("grid");
+    const drawerEl = document.getElementById("drawer");
+
+    function renderFilters() {
+      filtersEl.innerHTML = categories.map(c =>
+        `<button class="ghost ${c === activeCat ? "active" : ""}" onclick="setCat('${c}')">${c}</button>`
+      ).join("");
+    }
+
+    function setCat(c) {
+      activeCat = c;
+      renderFilters();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const list = PRODUCTS.filter(p =>
+        (activeCat === "الكل" || p.cat === activeCat) &&
+        (p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q))
+      );
+      gridEl.innerHTML = list.map(p => `
+        <article class="card">
+          <div>
+            <div class="tag">${p.cat}</div>
+            <h3>${p.name}</h3>
+            <p>${p.desc}</p>
+          </div>
+          <div class="price-row">
+            <span class="price">${p.price} د.م</span>
+            <button class="gold" onclick="addToCart(${p.id})">أضف للسلة</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      const found = cart.find(i => i.id === id);
+      if (found) found.qty += 1;
+      else cart.push({ ...PRODUCTS.find(p => p.id === id), qty: 1 });
+      renderCart();
+      drawerEl.classList.add("open");
+    }
+
+    function removeItem(id) {
+      cart = cart.filter(i => i.id !== id);
+      renderCart();
+    }
+
+    function renderCart() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartTotal").textContent = total;
+      document.getElementById("cartItems").innerHTML = cart.length
+        ? cart.map(i => `
+            <div class="cart-item">
+              <div><strong>${i.name}</strong><br><small>${i.qty} × ${i.price} د.م</small></div>
+              <button class="ghost" onclick="removeItem(${i.id})">حذف</button>
+            </div>
+          `).join("")
+        : "<p style='color:var(--muted)'>السلة فارغة حالياً.</p>";
+    }
+
+    document.getElementById("sendWhatsappBtn").addEventListener("click", () => {
+      if (!cart.length) return alert("أضف منتجاً واحداً على الأقل.");
+      const name = document.getElementById("custName").value.trim() || "زبون";
+      const city = document.getElementById("custCity").value.trim() || "غير محدد";
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const lines = cart.map(i => `- ${i.name} (الكمية: ${i.qty}) = ${i.price * i.qty} د.م`).join("\n");
+      const msg = `طلب جديد - Alaa' Fade Factory\nالاسم: ${name}\nالمدينة/العنوان: ${city}\nالمنتجات:\n${lines}\nالمجموع: ${total} د.م`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderProducts);
+    document.getElementById("openCartBtn").addEventListener("click", () => drawerEl.classList.add("open"));
+    document.getElementById("closeCartBtn").addEventListener("click", () => drawerEl.classList.remove("open"));
+
+    renderFilters();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
