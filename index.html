@@ -204,7 +204,8 @@
         (p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q))
       );
       gridEl.innerHTML = list.map(p => `
-        <article class="card">
+        <article class="card">${p.img ? `<img src="${p.img}" alt="${p.name}" style="width:100%;height:190px;object-fit:cover;border-radius:10px;margin-bottom:10px;">` : ""}
+
           <div>
             <div class="tag">${p.cat}</div>
             <h3>${p.name}</h3>
