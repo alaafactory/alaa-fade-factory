@@ -1,461 +1,827 @@
-
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="editorial">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alaa' Fade Factory | متجر العناية بالشعر والحلاقة</title>
+  <title>ALAA' FADE FACTORY — ARCHIVE 01</title>
   <link rel="icon" type="image/jpeg" href="1798457705182.jpg">
   <link rel="shortcut icon" type="image/jpeg" href="1798457705182.jpg">
   <link rel="apple-touch-icon" href="1798457705182.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
   <style>
-    :root {
+    :root,
+    [data-theme="editorial"] {
       --bg: #09090b;
-      --surface: #121215;
-      --surface-2: #1a1a1f;
-      --surface-3: #24242b;
-      --text: #fafafa;
-      --muted: #a1a1aa;
-      --border: rgba(255, 255, 255, 0.12);
-      --border-strong: rgba(255, 255, 255, 0.26);
-      --accent: #ffffff;
-      --accent-ink: #09090b;
+      --surface: #111115;
+      --surface-2: #18181e;
+      --fg: #f4f4f5;
+      --muted: #9ca3af;
+      --line: rgba(255, 255, 255, 0.14);
+      --accent: #e4c767;
+      --accent-fg: #09090b;
+      --flash: rgba(255, 255, 255, 0.85);
     }
+
+    [data-theme="flash"] {
+      --bg: #f6f6f4;
+      --surface: #ffffff;
+      --surface-2: #ecece8;
+      --fg: #0a0a0a;
+      --muted: #52525b;
+      --line: rgba(10, 10, 10, 0.16);
+      --accent: #0a0a0a;
+      --accent-fg: #ffffff;
+      --flash: rgba(255, 255, 255, 0.96);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Cairo', sans-serif;
+      font-family: 'Cairo', 'Space Grotesk', sans-serif;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
+      color: var(--fg);
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Flash Overlay */
+    .flash-layer {
+      position: fixed;
+      inset: 0;
+      background: var(--flash);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 999;
+    }
+    .flash-layer.active {
+      animation: cameraFlash 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes cameraFlash {
+      0% { opacity: 0.92; }
+      35% { opacity: 0.42; }
+      100% { opacity: 0; }
+    }
+
+    /* Ticker */
+    .ticker {
+      background: var(--accent);
+      color: var(--accent-fg);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      overflow: hidden;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--line);
+    }
+    .ticker-track {
+      display: inline-flex;
+      gap: 36px;
+      padding: 7px 0;
+      animation: marquee 22s linear infinite;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(50%); }
     }
 
     /* Header */
     header {
-      position: sticky; top: 0; z-index: 30;
-      background: rgba(9, 9, 11, 0.86);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 24px;
+      background: color-mix(in srgb, var(--bg) 84%, transparent);
       backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
-      display: flex; flex-wrap: wrap; gap: 12px;
-      align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line);
     }
-    .header-left { display: flex; align-items: center; gap: 12px; }
+    .nav-left { display: flex; gap: 18px; font-size: 0.85rem; font-weight: 700; }
+    .nav-left a { color: var(--fg); text-decoration: none; opacity: 0.8; }
+    .nav-left a:hover { opacity: 1; }
     .brand {
+      text-align: center;
       font-family: 'Space Grotesk', 'Cairo', sans-serif;
-      color: var(--text);
       font-weight: 700;
-      font-size: 1.15rem;
-      letter-spacing: 0.4px;
-      display: flex; align-items: center; gap: 8px;
+      font-size: 1.05rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      white-space: nowrap;
     }
-    .brand-dot {
-      width: 9px; height: 9px; border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px rgba(255,255,255,0.7);
+    .nav-right {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    input, select, button {
+    .btn {
       font-family: inherit;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 9px 12px;
-      font-size: 0.9rem;
-      transition: 0.2s ease;
-    }
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--border-strong);
-      background: var(--surface-2);
-    }
-    button.primary {
-      background: var(--accent);
-      color: var(--accent-ink);
+      font-size: 0.82rem;
       font-weight: 700;
-      border-color: var(--accent);
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--fg);
       cursor: pointer;
+      transition: transform 0.14s ease, background 0.14s ease, color 0.14s ease;
     }
-    button.primary:hover { background: #e4e4e7; }
-    button.ghost { cursor: pointer; }
-    button.ghost:hover { border-color: var(--border-strong); background: var(--surface-2); }
+    .btn:active { transform: scale(0.96); }
+    .btn.solid {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+    }
 
-    /* Hero */
+    /* Hero Editorial Split */
     .hero {
-      position: relative;
-      min-height: 410px;
-      display: flex; align-items: flex-end;
-      padding: 44px 22px;
-      background:
-        linear-gradient(180deg, rgba(9,9,11,0.35) 0%, rgba(9,9,11,0.96) 100%),
-        url("hero.jpg") center/cover no-repeat,
-        radial-gradient(circle at 80% 15%, rgba(255,255,255,0.12), transparent 45%),
-        var(--surface);
-      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      min-height: 76vh;
+      border-bottom: 1px solid var(--line);
     }
-    .hero-inner { max-width: 760px; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 0.8rem; color: var(--muted);
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.04);
-      padding: 5px 12px; border-radius: 999px;
-      margin-bottom: 14px;
+    .hero-visual {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(120deg, rgba(0,0,0,0.62), rgba(0,0,0,0.18)),
+        url("hero.jpg") center/cover no-repeat,
+        radial-gradient(circle at 20% 20%, #3b3012, #09090b);
+      border-inline-end: 1px solid var(--line);
+      display: flex;
+      align-items: flex-end;
+      padding: 36px;
+    }
+    .hero-tag {
+      position: absolute;
+      top: 20px;
+      inset-inline-start: 20px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      padding: 6px 10px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+    .hero-copy {
+      padding: 44px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      background: var(--surface);
     }
     .hero h1 {
-      font-size: clamp(1.85rem, 4vw, 2.8rem);
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 10px;
-      line-height: 1.25;
+      font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+      line-height: 1.05;
+      font-weight: 900;
+      letter-spacing: -0.02em;
     }
-    .hero p { color: var(--muted); margin-bottom: 20px; max-width: 600px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero p { color: var(--muted); font-size: 0.98rem; max-width: 44ch; }
+    .hero-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+    }
 
-    /* Trust Strip */
-    .trust-strip {
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
-    }
-    .trust-grid {
-      max-width: 1160px; margin: 0 auto;
-      padding: 14px 18px;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    /* Controls Bar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
       gap: 12px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
     }
-    .trust-item {
-      display: flex; align-items: center; gap: 10px;
-      font-size: 0.88rem; color: var(--muted);
-    }
-    .trust-item strong { color: var(--text); font-weight: 700; }
-
-    /* Main Layout */
-    .container { max-width: 1160px; margin: 0 auto; padding: 32px 18px; }
-    .section-head {
-      display: flex; flex-wrap: wrap; gap: 12px;
-      align-items: center; justify-content: space-between;
-      margin-bottom: 18px;
-    }
-    .section-head h2 { font-size: 1.35rem; font-weight: 800; }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
-    .filters button.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-ink);
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-btn {
+      padding: 7px 14px;
+      font-size: 0.82rem;
       font-weight: 700;
+      background: transparent;
+      color: var(--fg);
+      border: 1px solid var(--line);
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--fg);
+      color: var(--bg);
+      border-color: var(--fg);
+    }
+    .search-box {
+      background: var(--surface);
+      color: var(--fg);
+      border: 1px solid var(--line);
+      padding: 8px 14px;
+      min-width: 240px;
+      font-family: inherit;
+      font-size: 0.86rem;
     }
 
-    .grid {
+    /* Editorial Lookbook Grid */
+    .lookbook {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 0;
+      border-bottom: 1px solid var(--line);
     }
     .card {
+      grid-column: span 4;
+      position: relative;
+      border-inline-end: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.25s ease;
     }
-    .card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
-    .card img {
-      width: 100%; height: 195px;
-      object-fit: cover; border-radius: 12px;
-      margin-bottom: 12px; background: var(--surface-2);
+    .card.featured { grid-column: span 8; }
+    .media-wrap {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: var(--surface-2);
+      overflow: hidden;
     }
-    .card-placeholder {
-      width: 100%; height: 195px; border-radius: 12px;
-      margin-bottom: 12px;
-      background: linear-gradient(135deg, var(--surface-2), var(--surface-3));
-      border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      color: var(--muted); font-size: 0.85rem;
+    .card.featured .media-wrap { aspect-ratio: 16 / 10; }
+    .media-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
     }
-    .tag {
-      display: inline-block;
-      font-size: 0.76rem; color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 2px 9px; border-radius: 999px;
-      margin-bottom: 6px;
+    .card:hover .media-wrap img {
+      transform: scale(1.045);
+      filter: contrast(1.06);
     }
-    .card h3 { font-size: 1.06rem; font-weight: 700; margin-bottom: 4px; }
-    .card p { font-size: 0.88rem; color: var(--muted); }
-    .price-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-top: 10px; border-top: 1px solid var(--border);
+    .media-placeholder {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 14px,
+          rgba(255,255,255,0.03) 14px,
+          rgba(255,255,255,0.03) 28px
+        );
     }
-    .price { font-weight: 800; font-size: 1.02rem; color: var(--text); }
+    .index-badge {
+      position: absolute;
+      top: 12px;
+      inset-inline-start: 12px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      background: var(--bg);
+      color: var(--fg);
+      border: 1px solid var(--line);
+    }
+    .card-actions-overlay {
+      position: absolute;
+      inset-inline: 12px;
+      bottom: 12px;
+      display: flex;
+      gap: 6px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover .card-actions-overlay,
+    .card:focus-within .card-actions-overlay {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .card-body {
+      padding: 16px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      flex: 1;
+    }
+    .card-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+    .card h3 { font-size: 1rem; font-weight: 800; }
+    .price { font-family: 'Space Grotesk', 'Cairo', sans-serif; font-weight: 700; white-space: nowrap; }
+    .card p { font-size: 0.85rem; color: var(--muted); }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid var(--line); }
+    .cat-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
 
     /* Backdrop & Drawers */
     .backdrop {
-      position: fixed; inset: 0;
+      position: fixed;
+      inset: 0;
       background: rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(3px);
-      z-index: 40;
+      z-index: 80;
       display: none;
     }
     .backdrop.open { display: block; }
 
     .drawer {
-      position: fixed; top: 0; bottom: 0;
-      width: min(390px, 92vw);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 20px;
-      z-index: 50;
-      display: flex; flex-direction: column; gap: 14px;
-      overflow-y: auto;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .drawer.cart-drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
       inset-inline-end: 0;
-      transform: translateX(-100%);
+      width: min(420px, 100vw);
+      background: var(--surface);
+      border-inline-start: 1px solid var(--line);
+      z-index: 90;
+      display: none;
+      flex-direction: column;
+      padding: 22px;
+      gap: 14px;
+      overflow-y: auto;
     }
-    [dir="ltr"] .drawer.cart-drawer { transform: translateX(100%); }
-    .drawer.cart-drawer.open { transform: translateX(0); }
+    .drawer.open { display: flex; }
 
-    .drawer.cat-drawer {
-      inset-inline-start: 0;
-      width: min(320px, 88vw);
-      transform: translateX(100%);
+    .modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(680px, 94vw);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      z-index: 95;
+      display: none;
+      grid-template-columns: 1fr 1fr;
     }
-    [dir="ltr"] .drawer.cat-drawer { transform: translateX(-100%); }
-    .drawer.cat-drawer.open { transform: translateX(0); }
-
-    .drawer-head {
-      display: flex; justify-content: space-between; align-items: center;
-      padding-bottom: 12px; border-bottom: 1px solid var(--border);
-    }
-    .cat-list { display: flex; flex-direction: column; gap: 8px; }
-    .cat-item {
-      width: 100%;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 14px; border-radius: 12px;
-      background: var(--surface-2); border: 1px solid var(--border);
-      cursor: pointer; text-align: right;
-    }
-    .cat-item.active {
-      background: var(--accent); color: var(--accent-ink);
-      border-color: var(--accent); font-weight: 700;
-    }
-    .cat-count {
-      font-size: 0.78rem; padding: 2px 8px; border-radius: 999px;
-      background: rgba(255,255,255,0.08);
-    }
-    .cat-item.active .cat-count { background: rgba(9,9,11,0.14); }
+    .modal.open { display: grid; }
+    .modal-media { background: var(--surface-2); min-height: 280px; }
+    .modal-media img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-body { padding: 24px; display: flex; flex-direction: column; gap: 12px; justify-content: space-between; }
 
     .cart-item {
-      border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px 12px; background: var(--surface-2);
-      display: flex; justify-content: space-between; gap: 8px; align-items: center;
+      border: 1px solid var(--line);
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
     }
-    .qty-controls { display: flex; align-items: center; gap: 5px; }
-    .qty-controls button { padding: 4px 9px; font-size: 0.85rem; }
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field label { font-size: 0.82rem; color: var(--muted); }
+    .qty { display: flex; gap: 6px; align-items: center; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 0.78rem; color: var(--muted); }
+    .field input {
+      background: var(--bg);
+      color: var(--fg);
+      border: 1px solid var(--line);
+      padding: 9px 11px;
+      font-family: inherit;
+    }
 
     footer {
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-      padding: 26px 18px;
-      text-align: center;
+      padding: 28px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.85rem;
       color: var(--muted);
-      font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      header { grid-template-columns: 1fr auto; }
+      .nav-left { display: none; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-visual { border-inline-end: none; border-bottom: 1px solid var(--line); min-height: 320px; }
+      .card, .card.featured { grid-column: span 6; }
+      .modal { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .card, .card.featured { grid-column: span 12; border-inline-end: none; }
+      .card-actions-overlay { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="header-left">
-      <button class="ghost" id="openCatBtn" aria-label="فتح قائمة الأقسام">☰ الأقسام</button>
-      <div class="brand"><span class="brand-dot"></span>Alaa' Fade Factory</div>
+  <div class="flash-layer" id="flashLayer"></div>
+
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>ALAA' FADE FACTORY — DROP 01</span>
+      <span>MINOXIDIL 5% • BEARD OILS • PRECISION GROOMING</span>
+      <span>DIRECT WHATSAPP ORDERING — MOROCCO</span>
+      <span>ALAA' FADE FACTORY — DROP 01</span>
+      <span>MINOXIDIL 5% • BEARD OILS • PRECISION GROOMING</span>
+      <span>DIRECT WHATSAPP ORDERING — MOROCCO</span>
     </div>
-    <div class="controls">
-      <input id="searchInput" type="search" placeholder="ابحث عن مينوكسيديل، زيت..." />
-      <button class="primary" id="openCartBtn">السلة (<span id="cartCount">0</span>)</button>
+  </div>
+
+  <header>
+    <nav class="nav-left">
+      <a href="#lookbook">LOOKBOOK</a>
+      <a href="#footer">CONTACT</a>
+    </nav>
+    <div class="brand">ALAA' FADE FACTORY</div>
+    <div class="nav-right">
+      <button class="btn" id="themeBtn" type="button">FLASH MODE</button>
+      <button class="btn solid" id="openCartBtn" type="button">BAG (<span id="cartCount">0</span>)</button>
     </div>
   </header>
 
   <section class="hero">
-    <div class="hero-inner">
-      <div class="eyebrow">إصدار عصري • عناية بالشعر واللحية</div>
-      <h1>عناية احترافية بالشعر واللحية والحلاقة</h1>
-      <p>تركيبات مختارة بعناية، مينوكسيديل، زيوت تغذية، وأدوات حلاقة — اطلب مباشرة عبر واتساب بدون تعقيد.</p>
-      <div class="hero-actions">
-        <a href="#products"><button class="primary">تصفح المنتجات</button></a>
-        <button class="ghost" id="heroCatBtn">تقسيم المنتجات (فلاش)</button>
+    <div class="hero-visual">
+      <div class="hero-tag">ISSUE 01 / GROOMING ARCHIVE</div>
+    </div>
+    <div class="hero-copy">
+      <div>
+        <div class="cat-label" style="margin-bottom:10px;">EDITORIAL GROOMING</div>
+        <h1>حِدّة الخطوط.<br>كثافة الحضور.</h1>
+        <p style="margin-top:14px;">مختارات دقيقة للعناية بالشعر واللحية وأدوات التحديد — تصميم تحريري سريع وطلب مباشر عبر واتساب.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="#lookbook"><button class="btn solid" type="button">استكشف الكوليكشن</button></a>
+        <button class="btn" id="triggerFlashBtn" type="button">فلاش العرض</button>
+      </div>
+      <div class="hero-meta">
+        <span>SETTAT / CASABLANCA</span>
+        <span>WA: 0718629676</span>
       </div>
     </div>
   </section>
 
-  <section class="trust-strip">
-    <div class="trust-grid">
-      <div class="trust-item"><span>●</span><span><strong>طلب فوري:</strong> تأكيد مباشر عبر واتساب</span></div>
-      <div class="trust-item"><span>●</span><span><strong>تغطية شاملة:</strong> سطات، الدار البيضاء ومدن المغرب</span></div>
-      <div class="trust-item"><span>●</span><span><strong>اختيارات عملية:</strong> روتين متكامل للشعر واللحية</span></div>
-    </div>
-  </section>
-
-  <main class="container" id="products">
-    <div class="section-head">
-      <h2>المنتجات</h2>
-      <div class="toolbar">
-        <select id="sortSelect" aria-label="ترتيب المنتجات">
-          <option value="default">الترتيب: الافتراضي</option>
-          <option value="price-asc">السعر: من الأقل للأعلى</option>
-          <option value="price-desc">السعر: من الأعلى للأقل</option>
-        </select>
-      </div>
-    </div>
+  <section class="toolbar" id="lookbook">
     <div class="filters" id="filters"></div>
-    <div class="grid" id="grid"></div>
-  </main>
+    <input class="search-box" id="searchInput" type="search" placeholder="ابحث في الأرشيف..." />
+  </section>
+
+  <main class="lookbook" id="grid"></main>
 
   <div class="backdrop" id="backdrop"></div>
 
-  <!-- فلاش جانبي لتقسيم المنتجات -->
-  <aside class="drawer cat-drawer" id="catDrawer" aria-label="تقسيم المنتجات">
-    <div class="drawer-head">
-      <h2 style="font-size:1.1rem;">أقسام المنتجات</h2>
-      <button class="ghost" id="closeCatBtn">إغلاق</button>
-    </div>
-    <p style="font-size:0.86rem;color:var(--muted);">اختر قسماً لتصفية المنتجات فوراً:</p>
-    <div class="cat-list" id="catDrawerList"></div>
-  </aside>
-
-  <!-- سلة الطلب -->
-  <aside class="drawer cart-drawer" id="cartDrawer" aria-label="سلة الطلب">
-    <div class="drawer-head">
-      <h2 style="font-size:1.1rem;">سلة الطلب</h2>
-      <button class="ghost" id="closeCartBtn">إغلاق</button>
+  <aside class="drawer" id="drawer" aria-label="حقيبة الطلب">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;">
+      <strong>SHOPPING BAG</strong>
+      <button class="btn" id="closeCartBtn" type="button">CLOSE</button>
     </div>
     <div id="cartItems" style="display:flex;flex-direction:column;gap:8px;"></div>
-    <div style="font-weight:800;font-size:1.02rem;padding-top:6px;border-top:1px solid var(--border);">
-      المجموع: <span id="cartTotal">0</span> د.م
+    <div style="display:flex;justify-content:space-between;font-weight:900;padding-top:8px;border-top:1px solid var(--line);">
+      <span>المجموع</span>
+      <span><span id="cartTotal">0</span> MAD</span>
     </div>
     <div class="field"><label>الاسم الكامل</label><input id="custName" type="text" placeholder="اسمك" /></div>
     <div class="field"><label>رقم الهاتف (اختياري)</label><input id="custPhone" type="tel" placeholder="06XXXXXXXX" /></div>
     <div class="field"><label>المدينة والعنوان</label><input id="custCity" type="text" placeholder="سطات / الدار البيضاء..." /></div>
-    <button class="primary" id="sendWhatsappBtn">إرسال الطلب عبر واتساب</button>
+    <button class="btn solid" id="sendWhatsappBtn" type="button">إرسال الطلب عبر واتساب</button>
   </aside>
 
-  <footer>
-    Alaa' Fade Factory — واتساب الطلبات: 0718629676
+  <div class="modal" id="quickModal" role="dialog" aria-modal="true">
+    <div class="modal-media" id="modalMedia"></div>
+    <div class="modal-body">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="cat-label" id="modalCat"></span>
+          <button class="btn" id="closeModalBtn" type="button">✕</button>
+        </div>
+        <h2 id="modalTitle" style="margin-top:10px;font-size:1.35rem;"></h2>
+        <div id="modalPrice" style="font-weight:800;margin:8px 0;"></div>
+        <p id="modalDesc" style="color:var(--muted);font-size:0.9rem;"></p>
+      </div>
+      <button class="btn solid" id="modalAddBtn" type="button">أضف إلى الحقيبة</button>
+    </div>
+  </div>
+
+  <footer id="footer">
+    <span>ALAA' FADE FACTORY — ARCHIVE 01</span>
+    <span>واتساب الطلبات: 0718629676</span>
   </footer>
 
   <script>
     const WHATSAPP_NUMBER = "212718629676";
-    const STORAGE_KEY = "alaa_fade_factory_cart_v2";
+    const STORAGE_KEY = "alaa_fade_archive_cart_v2";
 
     const PRODUCTS = [
       {
         id: 1,
+        code: "01",
+        featured: true,
         name: "Kirkland Signature Minoxidil 5%",
         cat: "نمو الشعر",
         price: 170,
         img: "./1d3f3d85d4b312978bf477b19c2c0c46.jpeg",
         desc: "محلول موضعي بتركيز 5% بدون رائحة (60 مل، يكفي لشهر تقريبًا) لدعم كثافة الشعر واللحية مع استخدام منتظم مرتين يوميًا."
       },
-      { id: 2, name: "زيت اللحية الفاخر بالذهب", cat: "اللحية", price: 110, desc: "ترطيب وتنعيم وتقليل الحكة بعد الحلاقة." },
-      { id: 3, name: "سيروم إكليل الجبل والخروع", cat: "زيوت", price: 125, desc: "تغذية فروة الرأس وتقوية الجذور." },
-      { id: 4, name: "مجموعة أدوات تحديد وحلاقة", cat: "الحلاقة", price: 240, desc: "مناسبة للخطوط الدقيقة والـ Fade اليومي." },
-      { id: 5, name: "بلسم ما بعد الحلاقة المهدئ", cat: "الحلاقة", price: 95, desc: "يخفف الاحمرار ويمنح إحساساً منعشاً." },
-      { id: 6, name: "ديرما رولر 0.5mm", cat: "نمو الشعر", price: 85, desc: "تحفيز موضعي قبل استخدام السيروم." }
+      { id: 2, code: "02", name: "زيت اللحية الفاخر بالذهب", cat: "اللحية", price: 110, desc: "ترطيب وتنعيم وتقليل الحكة بعد الحلاقة." },
+      { id: 3, code: "03", name: "سيروم إكليل الجبل والخروع", cat: "زيوت", price: 125, desc: "تغذية فروة الرأس وتقوية الجذور." },
+      { id: 4, code: "04", name: "مجموعة أدوات تحديد وحلاقة", cat: "الحلاقة", price: 240, desc: "مناسبة للخطوط الدقيقة والـ Fade اليومي." },
+      { id: 5, code: "05", name: "بلسم ما بعد الحلاقة المهدئ", cat: "الحلاقة", price: 95, desc: "يخفف الاحمرار ويمنح إحساساً منعشاً." },
+      { id: 6, code: "06", name: "ديرما رولر 0.5mm", cat: "نمو الشعر", price: 85, desc: "تحفيز موضعي قبل استخدام السيروم." }
     ];
 
     const categories = ["الكل", ...new Set(PRODUCTS.map(p => p.cat))];
     let activeCat = "الكل";
     let cart = loadCart();
+    let activeModalProductId = null;
 
+    const flashLayer = document.getElementById("flashLayer");
     const filtersEl = document.getElementById("filters");
-    const catDrawerListEl = document.getElementById("catDrawerList");
     const gridEl = document.getElementById("grid");
-    const catDrawerEl = document.getElementById("catDrawer");
-    const cartDrawerEl = document.getElementById("cartDrawer");
+    const drawerEl = document.getElementById("drawer");
+    const modalEl = document.getElementById("quickModal");
     const backdropEl = document.getElementById("backdrop");
+
+    function triggerFlash() {
+      flashLayer.classList.remove("active");
+      void flashLayer.offsetWidth;
+      flashLayer.classList.add("active");
+    }
 
     function loadCart() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
         return Array.isArray(parsed) ? parsed : [];
-      } catch { return []; }
+      } catch {
+        return [];
+      }
     }
 
     function saveCart() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); } catch {}
     }
 
-    function openCatDrawer() {
-      cartDrawerEl.classList.remove("open");
-      catDrawerEl.classList.add("open");
-      backdropEl.classList.add("open");
-    }
-
-    function openCartDrawer() {
-      catDrawerEl.classList.remove("open");
-      cartDrawerEl.classList.add("open");
-      backdropEl.classList.add("open");
-    }
-
-    function closeAllDrawers() {
-      catDrawerEl.classList.remove("open");
-      cartDrawerEl.classList.remove("open");
+    function closeAllOverlays() {
+      drawerEl.classList.remove("open");
+      modalEl.classList.remove("open");
       backdropEl.classList.remove("open");
     }
 
-    function getCatCount(cat) {
-      if (cat === "الكل") return PRODUCTS.length;
-      return PRODUCTS.filter(p => p.cat === cat).length;
+    function openDrawer() {
+      closeAllOverlays();
+      drawerEl.classList.add("open");
+      backdropEl.classList.add("open");
+      triggerFlash();
     }
 
-    function selectCategory(cat, closeSide = false) {
-      activeCat = cat;
-      renderFilters();
-      renderCatDrawerList();
-      renderProducts();
-      if (closeSide) closeAllDrawers();
+    function openQuickView(id) {
+      const p = PRODUCTS.find(item => item.id === id);
+      if (!p) return;
+      activeModalProductId = p.id;
+      const mediaEl = document.getElementById("modalMedia");
+      mediaEl.innerHTML = "";
+      if (p.img) {
+        const img = document.createElement("img");
+        img.src = p.img;
+        img.alt = p.name;
+        img.onerror = () => {
+          mediaEl.innerHTML = `<div class="media-placeholder">${p.code}</div>`;
+        };
+        mediaEl.appendChild(img);
+      } else {
+        mediaEl.innerHTML = `<div class="media-placeholder">${p.code}</div>`;
+      }
+
+      document.getElementById("modalCat").textContent = p.cat;
+      document.getElementById("modalTitle").textContent = p.name;
+      document.getElementById("modalPrice").textContent = `${p.price} MAD`;
+      document.getElementById("modalDesc").textContent = p.desc;
+
+      closeAllOverlays();
+      modalEl.classList.add("open");
+      backdropEl.classList.add("open");
+      triggerFlash();
     }
 
     function renderFilters() {
       filtersEl.innerHTML = "";
       categories.forEach(c => {
         const btn = document.createElement("button");
-        btn.className = `ghost ${c === activeCat ? "active" : ""}`;
-        btn.textContent = `${c} (${getCatCount(c)})`;
-        btn.addEventListener("click", () => selectCategory(c, false));
-        filtersEl.appendChild(btn);
-      });
-    }
-
-    function renderCatDrawerList() {
-      catDrawerListEl.innerHTML = "";
-      categories.forEach(c => {
-        const item = document.createElement("button");
-        item.className = `cat-item ${c === activeCat ? "active" : ""}`;
-        item.innerHTML = `<span></span><span class="cat-count"></span>`;
-        item.children[0].textContent = c;
-        item.children[1].textContent = getCatCount(c);
-        item.addEventListener("click", () => {
-          selectCategory(c, true);
-          document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+        btn.className = `filter-btn ${c === activeCat ? "active" : ""}`;
+        btn.type = "button";
+        btn.textContent = c;
+        btn.addEventListener("click", () => {
+          activeCat = c;
+          triggerFlash();
+          renderFilters();
+          renderProducts();
         });
-        catDrawerListEl.appendChild(item);
+        filtersEl.appendChild(btn);
       });
     }
 
     function renderProducts() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const sort = document.getElementById("sortSelect").value;
-
-      let list = PRODUCTS.filter(p =>
+      const list = PRODUCTS.filter(p =>
         (activeCat === "الكل" || p.cat === activeCat) &&
-        (p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(
+        (p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q))
+      );
+
+      gridEl.innerHTML = "";
+      if (!list.length) {
+        gridEl.innerHTML = `<div style="grid-column:span 12;padding:40px;color:var(--muted);">لا توجد قطع مطابقة في هذا الأرشيف.</div>`;
+        return;
+      }
+
+      list.forEach(p => {
+        const card = document.createElement("article");
+        card.className = `card ${p.featured ? "featured" : ""}`;
+
+        const mediaWrap = document.createElement("div");
+        mediaWrap.className = "media-wrap";
+
+        if (p.img) {
+          const img = document.createElement("img");
+          img.src = p.img;
+          img.alt = p.name;
+          img.loading = "lazy";
+          img.onerror = () => {
+            img.remove();
+            const ph = document.createElement("div");
+            ph.className = "media-placeholder";
+            ph.textContent = p.code;
+            mediaWrap.prepend(ph);
+          };
+          mediaWrap.appendChild(img);
+        } else {
+          const ph = document.createElement("div");
+          ph.className = "media-placeholder";
+          ph.textContent = p.code;
+          mediaWrap.appendChild(ph);
+        }
+
+        const badge = document.createElement("span");
+        badge.className = "index-badge";
+        badge.textContent = `NO. ${p.code}`;
+
+        const overlay = document.createElement("div");
+        overlay.className = "card-actions-overlay";
+
+        const quickBtn = document.createElement("button");
+        quickBtn.className = "btn";
+        quickBtn.type = "button";
+        quickBtn.textContent = "QUICK VIEW";
+        quickBtn.addEventListener("click", () => openQuickView(p.id));
+
+        const addOverlayBtn = document.createElement("button");
+        addOverlayBtn.className = "btn solid";
+        addOverlayBtn.type = "button";
+        addOverlayBtn.textContent = "+ BAG";
+        addOverlayBtn.addEventListener("click", () => addToCart(p.id));
+
+        overlay.append(quickBtn, addOverlayBtn);
+        mediaWrap.append(badge, overlay);
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        const top = document.createElement("div");
+        top.className = "card-top";
+        const h3 = document.createElement("h3");
+        h3.textContent = p.name;
+        const price = document.createElement("span");
+        price.className = "price";
+        price.textContent = `${p.price} MAD`;
+        top.append(h3, price);
+
+        const desc = document.createElement("p");
+        desc.textContent = p.desc;
+
+        const foot = document.createElement("div");
+        foot.className = "card-foot";
+        const cat = document.createElement("span");
+        cat.className = "cat-label";
+        cat.textContent = p.cat;
+        const addBtn = document.createElement("button");
+        addBtn.className = "btn";
+        addBtn.type = "button";
+        addBtn.textContent = "أضف";
+        addBtn.addEventListener("click", () => addToCart(p.id));
+        foot.append(cat, addBtn);
+
+        body.append(top, desc, foot);
+        card.append(mediaWrap, body);
+        gridEl.appendChild(card);
+      });
+    }
+
+    function addToCart(id) {
+      const p = PRODUCTS.find(item => item.id === id);
+      if (!p) return;
+      const found = cart.find(i => i.id === id);
+      if (found) found.qty += 1;
+      else cart.push({ id: p.id, name: p.name, price: p.price, qty: 1 });
+      saveCart();
+      renderCart();
+      openDrawer();
+    }
+
+    function changeQty(id, delta) {
+      const found = cart.find(i => i.id === id);
+      if (!found) return;
+      found.qty += delta;
+      if (found.qty <= 0) cart = cart.filter(i => i.id !== id);
+      saveCart();
+      renderCart();
+    }
+
+    function renderCart() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartTotal").textContent = total;
+
+      const itemsEl = document.getElementById("cartItems");
+      itemsEl.innerHTML = "";
+      if (!cart.length) {
+        itemsEl.innerHTML = `<p style="color:var(--muted);font-size:0.88rem;">الحقيبة فارغة.</p>`;
+        return;
+      }
+
+      cart.forEach(i => {
+        const row = document.createElement("div");
+        row.className = "cart-item";
+
+        const info = document.createElement("div");
+        const strong = document.createElement("strong");
+        strong.textContent = i.name;
+        const small = document.createElement("small");
+        small.style.color = "var(--muted)";
+        small.textContent = `${i.qty} × ${i.price} MAD`;
+        info.append(strong, document.createElement("br"), small);
+
+        const qty = document.createElement("div");
+        qty.className = "qty";
+        const minus = document.createElement("button");
+        minus.className = "btn";
+        minus.type = "button";
+        minus.textContent = "-";
+        minus.addEventListener("click", () => changeQty(i.id, -1));
+        const plus = document.createElement("button");
+        plus.className = "btn";
+        plus.type = "button";
+        plus.textContent = "+";
+        plus.addEventListener("click", () => changeQty(i.id, 1));
+        qty.append(minus, plus);
+
+        row.append(info, qty);
+        itemsEl.appendChild(row);
+      });
+    }
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const html = document.documentElement;
+      const next = html.dataset.theme === "editorial" ? "flash" : "editorial";
+      html.dataset.theme = next;
+      document.getElementById("themeBtn").textContent = next === "flash" ? "DARK MODE" : "FLASH MODE";
+      triggerFlash();
+    });
+
+    document.getElementById("triggerFlashBtn").addEventListener("click", triggerFlash);
+    document.getElementById("openCartBtn").addEventListener("click", openDrawer);
+    document.getElementById("closeCartBtn").addEventListener("click", closeAllOverlays);
+    document.getElementById("closeModalBtn").addEventListener("click", closeAllOverlays);
+    backdropEl.addEventListener("click", closeAllOverlays);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeAllOverlays(); });
+
+    document.getElementById("modalAddBtn").addEventListener("click", () => {
+      if (activeModalProductId != null) addToCart(activeModalProductId);
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderProducts);
+
+    document.getElementById("sendWhatsappBtn").addEventListener("click", () => {
+      if (!cart.length) return alert("أضف منتجاً واحداً على الأقل.");
+      const name = document.getElementById("custName").value.trim() || "زبون";
+      const phone = document.getElementById("custPhone").value.trim();
+      const city = document.getElementById("custCity").value.trim() || "غير محدد";
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const lines = cart.map(i => `- ${i.name} (${i.qty}) = ${i.price * i.qty} MAD`).join("\n");
+      const phoneLine = phone ? `\nالهاتف: ${phone}` : "";
+      const msg = `طلب جديد - Alaa' Fade Factory\nالاسم: ${name}${phoneLine}\nالمدينة: ${city}\n${lines}\nالمجموع: ${total} MAD`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    });
+
+    window.addEventListener("load", () => {
+      setTimeout(triggerFlash, 120);
+    });
+
+    renderFilters();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
