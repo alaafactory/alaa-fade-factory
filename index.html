@@ -7,6 +7,9 @@
   <meta name="description" content="عناية بالشعر واللحية والبشرة: منتجات مختارة وأدوات حلاقة. اطلب مباشرة عبر واتساب.">
   <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#09090b">
+  <meta name="mobile-web-app-capable" content="yes">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -184,6 +187,7 @@
       <div class="hero-actions">
         <a class="btn solid" href="#shop" data-t="explore"></a>
         <a class="btn" href="https://wa.me/212718629676" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.500a8.500 8.500 0 0 1-12.500 7.500L3 21l2-5A8.500 8.500 0 1 1 21 11.500z"/></svg><span data-t="whatsapp"></span></a>
+        <button class="btn" type="button" data-install><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-t="install"></span></button>
       </div>
     </div>
     <img class="hero-logo" src="1798457705182.jpg" alt="Alaa' Fade Factory">
@@ -224,6 +228,7 @@
   <aside class="drawer start" id="menuDrawer">
     <div class="drawer-head"><h2 data-t="categories"></h2><button class="icon-btn" type="button" data-close data-label="close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="cat-list" data-cats></div>
+    <button class="btn" type="button" data-install><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-t="install"></span></button>
   </aside>
 
   <aside class="drawer end" id="accountDrawer">
@@ -272,14 +277,14 @@
     const LANG_KEY = "alaa_fade_lang";
 
     const T = {
-      ar: { eyebrow:"عناية رجالية فاخرة", title1:"حِدّة الخطوط.", title2:"كثافة الحضور.", intro:"مختارات دقيقة للعناية بالشعر واللحية والبشرة وأدوات التحديد، مع طلب مباشر عبر واتساب.",
+      ar: { install:"تثبيت التطبيق", installHelp:"على Android: اضغط ⋮ ثم «إضافة إلى الشاشة الرئيسية».\nعلى iPhone: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».", eyebrow:"عناية رجالية فاخرة", title1:"حِدّة الخطوط.", title2:"كثافة الحضور.", intro:"مختارات دقيقة للعناية بالشعر واللحية والبشرة وأدوات التحديد، مع طلب مباشر عبر واتساب.",
         explore:"تسوّق الآن", whatsapp:"راسلنا على واتساب", perk1:"منتجات مختارة بعناية", perk2:"طلب مباشر عبر واتساب", perk3:"سطات / الدار البيضاء",
         categories:"الأقسام", all:"كل المنتجات", search:"ابحث عن منتج...", searchShort:"بحث", account:"حسابي", cart:"السلة", menu:"القائمة", theme:"تغيير المظهر", close:"إغلاق",
         name:"الاسم الكامل", phone:"رقم الهاتف", city:"المدينة والعنوان", quantity:"الكمية المطلوبة", total:"المجموع", send:"إرسال الطلب عبر واتساب", add:"أضف إلى السلة",
         empty:"السلة فارغة.", none:"لا توجد منتجات مطابقة.", added:"تمت الإضافة إلى السلة", save:"تسجيل الدخول وحفظ السلة", logout:"تسجيل الخروج", hello:"مرحباً", guest:"سجّل دخولك لحفظ سلتك ومعلوماتك.",
         saved:"تم الحفظ", deviceNote:"تُحفظ السلة والمعلومات على هذا الجهاز وهذا المتصفح فقط.", best:"مميز", place:"سطات / الدار البيضاء", needItem:"أضف منتجاً واحداً على الأقل.", badPhone:"أدخل رقم هاتف صحيحاً.",
         order:"طلب جديد", ticker:["ALAA' FADE FACTORY","العناية بالشعر واللحية والبشرة","الطلب عبر واتساب — المغرب"] },
-      fr: { eyebrow:"SOINS MASCULINS PREMIUM", title1:"Des lignes nettes.", title2:"Une présence forte.", intro:"Une sélection pointue pour les cheveux, la barbe, la peau et le traçage, avec commande directe sur WhatsApp.",
+      fr: { install:"Installer l'application", installHelp:"Sur Android : touchez ⋮ puis « Ajouter à l'écran d'accueil ».\nSur iPhone : touchez Partager puis « Sur l'écran d'accueil ».", eyebrow:"SOINS MASCULINS PREMIUM", title1:"Des lignes nettes.", title2:"Une présence forte.", intro:"Une sélection pointue pour les cheveux, la barbe, la peau et le traçage, avec commande directe sur WhatsApp.",
         explore:"Découvrir", whatsapp:"Écrivez-nous", perk1:"Produits sélectionnés avec soin", perk2:"Commande directe sur WhatsApp", perk3:"Settat / Casablanca",
         categories:"Catégories", all:"Tous les produits", search:"Rechercher un produit...", searchShort:"Recherche", account:"Compte", cart:"Panier", menu:"Menu", theme:"Changer le thème", close:"Fermer",
         name:"Nom complet", phone:"Numéro de téléphone", city:"Ville et adresse", quantity:"Quantité demandée", total:"Total", send:"Commander sur WhatsApp", add:"Ajouter au panier",
@@ -466,6 +471,20 @@
       const msg = `${t("order")} - Alaa' Fade Factory\n${t("name")}: ${$("custName").value.trim()}\n${t("phone")}: ${phone}\n${t("city")}: ${$("custCity").value.trim() || "-"}\n${lines}\n${t("quantity")}: ${count}\n${t("total")}: ${sum} MAD`;
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     };
+
+    let installPrompt = null;
+    const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+    const showInstall = on => $$("[data-install]").forEach(b => b.style.display = on ? "" : "none");
+    showInstall(!installed);
+    addEventListener("beforeinstallprompt", e => { e.preventDefault(); installPrompt = e; showInstall(true); });
+    addEventListener("appinstalled", () => showInstall(false));
+    $$("[data-install]").forEach(b => b.onclick = async () => {
+      if (!installPrompt) return alert(t("installHelp"));
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt = null;
+    });
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 
     applyLang();
   </script>
