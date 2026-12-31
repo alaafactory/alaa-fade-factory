@@ -118,6 +118,7 @@
     .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--bg); }
     .qty { display: flex; align-items: center; gap: 6px; }
     .qty button { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: transparent; cursor: pointer; font-size: 1.1rem; }
+    .qty button.del { display: grid; place-items: center; margin-inline-start: 4px; color: #e5484d; border-color: currentColor; }
     .qty input { width: 48px; height: 32px; text-align: center; border: 1px solid var(--line); border-radius: 8px; background: transparent; }
     .totals { display: flex; justify-content: space-between; font-weight: 700; }
     .field { display: flex; flex-direction: column; gap: 4px; }
@@ -289,14 +290,14 @@
     const LANG_KEY = "alaa_fade_lang";
 
     const T = {
-      ar: { install:"تثبيت التطبيق", installHelp:"على Android: اضغط ⋮ ثم «إضافة إلى الشاشة الرئيسية».\nعلى iPhone: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».", eyebrow:"عناية رجالية فاخرة", title1:"حِدّة الخطوط.", title2:"كثافة الحضور.", intro:"مختارات دقيقة للعناية بالشعر واللحية والبشرة وأدوات التحديد، مع طلب مباشر عبر واتساب.",
+      ar: { remove:"حذف المنتج", install:"تثبيت التطبيق", installHelp:"على Android: اضغط ⋮ ثم «إضافة إلى الشاشة الرئيسية».\nعلى iPhone: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».", eyebrow:"عناية رجالية فاخرة", title1:"حِدّة الخطوط.", title2:"كثافة الحضور.", intro:"مختارات دقيقة للعناية بالشعر واللحية والبشرة وأدوات التحديد، مع طلب مباشر عبر واتساب.",
         explore:"تسوّق الآن", whatsapp:"راسلنا على واتساب", perk1:"منتجات مختارة بعناية", perk2:"طلب مباشر عبر واتساب", perk3:"سطات / الدار البيضاء",
         categories:"الأقسام", all:"كل المنتجات", search:"ابحث عن منتج...", searchShort:"بحث", account:"حسابي", cart:"السلة", menu:"القائمة", theme:"تغيير المظهر", close:"إغلاق",
         name:"الاسم الكامل", phone:"رقم الهاتف", city:"المدينة والعنوان", quantity:"الكمية المطلوبة", total:"المجموع", send:"إرسال الطلب عبر واتساب", add:"أضف إلى السلة",
         empty:"السلة فارغة.", none:"لا توجد منتجات مطابقة.", added:"تمت الإضافة إلى السلة", save:"تسجيل الدخول وحفظ السلة", logout:"تسجيل الخروج", hello:"مرحباً", guest:"سجّل دخولك لحفظ سلتك ومعلوماتك.",
         saved:"تم الحفظ", deviceNote:"تُحفظ السلة والمعلومات على هذا الجهاز وهذا المتصفح فقط.", best:"مميز", place:"سطات / الدار البيضاء", needItem:"أضف منتجاً واحداً على الأقل.", badPhone:"أدخل رقم هاتف صحيحاً.",
         order:"طلب جديد", ticker:["ALAA' FADE FACTORY","العناية بالشعر واللحية والبشرة","الطلب عبر واتساب — المغرب"] },
-      fr: { install:"Installer l'application", installHelp:"Sur Android : touchez ⋮ puis « Ajouter à l'écran d'accueil ».\nSur iPhone : touchez Partager puis « Sur l'écran d'accueil ».", eyebrow:"SOINS MASCULINS PREMIUM", title1:"Des lignes nettes.", title2:"Une présence forte.", intro:"Une sélection pointue pour les cheveux, la barbe, la peau et le traçage, avec commande directe sur WhatsApp.",
+      fr: { remove:"Supprimer l'article", install:"Installer l'application", installHelp:"Sur Android : touchez ⋮ puis « Ajouter à l'écran d'accueil ».\nSur iPhone : touchez Partager puis « Sur l'écran d'accueil ».", eyebrow:"SOINS MASCULINS PREMIUM", title1:"Des lignes nettes.", title2:"Une présence forte.", intro:"Une sélection pointue pour les cheveux, la barbe, la peau et le traçage, avec commande directe sur WhatsApp.",
         explore:"Découvrir", whatsapp:"Écrivez-nous", perk1:"Produits sélectionnés avec soin", perk2:"Commande directe sur WhatsApp", perk3:"Settat / Casablanca",
         categories:"Catégories", all:"Tous les produits", search:"Rechercher un produit...", searchShort:"Recherche", account:"Compte", cart:"Panier", menu:"Menu", theme:"Changer le thème", close:"Fermer",
         name:"Nom complet", phone:"Numéro de téléphone", city:"Ville et adresse", quantity:"Quantité demandée", total:"Total", send:"Commander sur WhatsApp", add:"Ajouter au panier",
@@ -417,6 +418,10 @@
         const input = el("input"); input.type = "number"; input.min = 1; input.max = 99; input.value = i.qty;
         input.setAttribute("aria-label", t("quantity")); input.onchange = () => setQty(i.id, clamp(input.value));
         qty.append(button("", "−", () => setQty(i.id, i.qty - 1)), input, button("", "+", () => setQty(i.id, i.qty + 1)));
+        const del = button("del", "", () => setQty(i.id, 0));
+        del.innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>';
+        del.setAttribute("aria-label", t("remove")); del.title = t("remove");
+        qty.append(del);
         row.append(info, qty);
         $("cartItems").appendChild(row);
       });
